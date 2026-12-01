@@ -81,3 +81,6 @@ All sample receipts, merchants and VAT numbers in this repo are invented.
 ## Licenses
 
 Tesseract and the `tessdata_fast` language data are Apache-2.0.
+
+
+Stack: Flutter (Dart), runs on Android and the web.
