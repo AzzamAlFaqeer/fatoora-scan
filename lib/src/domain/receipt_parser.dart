@@ -13,6 +13,7 @@ class ParsedReceipt {
     required this.total,
     this.vatNumber,
     this.flags = const {},
+    this.type = ReceiptType.purchase,
   });
 
   final String? merchant;
@@ -23,6 +24,10 @@ class ParsedReceipt {
   final int total;
   final String? vatNumber;
   final Set<ReviewFlag> flags;
+
+  /// Refund invoices are detected from keywords (مرتجع, refund, ...); anything
+  /// else defaults to purchase and the user can change it in the review.
+  final ReceiptType type;
 }
 
 enum _Kind { subtotal, vat, total, none }
@@ -88,6 +93,17 @@ class ReceiptParser {
     'balance due',
     'grand',
   ];
+  static const _refundKw = [
+    'مرتجع',
+    'استرجاع',
+    'ارجاع',
+    'اشعار دائن',
+    'إشعار دائن',
+    'refund',
+    'credit note',
+    'return',
+  ];
+
   static const _headerKw = [
     'فاتوره',
     'invoice',
@@ -318,8 +334,12 @@ class ReceiptParser {
       }
     }
 
+    final type = clean.any((c) => _has(c.toLowerCase(), _refundKw))
+        ? ReceiptType.refund
+        : ReceiptType.purchase;
     return ParsedReceipt(
       merchant: merchant,
+      type: type,
       date: date,
       items: items,
       subtotal: sub,

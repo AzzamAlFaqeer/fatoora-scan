@@ -14,6 +14,18 @@ enum ExpenseCategory {
       .firstWhere((c) => c.name == n, orElse: () => ExpenseCategory.other);
 }
 
+/// What kind of invoice this is. Purchase and sale add to the monthly totals,
+/// a refund subtracts. The parser marks refunds from keywords; the user can
+/// always change the type in the review screen.
+enum ReceiptType {
+  purchase,
+  sale,
+  refund;
+
+  static ReceiptType fromName(String? n) => ReceiptType.values
+      .firstWhere((t) => t.name == n, orElse: () => ReceiptType.purchase);
+}
+
 /// Things the parser could not confirm. The review screen shows each one so
 /// the user checks the number instead of trusting it.
 enum ReviewFlag {
@@ -75,6 +87,8 @@ class Receipt {
     this.vatNumber,
     this.flags = const {},
     this.rawText = '',
+    this.type = ReceiptType.purchase,
+    this.photoPath,
     required this.createdAt,
   });
 
@@ -91,6 +105,11 @@ class Receipt {
   final String? vatNumber;
   final Set<ReviewFlag> flags;
   final String rawText;
+  final ReceiptType type;
+
+  /// Kept photo of the receipt in the app's private storage (or a bundled
+  /// asset path for the built-in samples). Null when there is no photo.
+  final String? photoPath;
   final DateTime createdAt;
 
   Receipt copyWith({
@@ -104,6 +123,8 @@ class Receipt {
     int? total,
     String? vatNumber,
     Set<ReviewFlag>? flags,
+    ReceiptType? type,
+    String? photoPath,
   }) =>
       Receipt(
         id: id ?? this.id,
@@ -117,6 +138,8 @@ class Receipt {
         vatNumber: vatNumber ?? this.vatNumber,
         flags: flags ?? this.flags,
         rawText: rawText,
+        type: type ?? this.type,
+        photoPath: photoPath ?? this.photoPath,
         createdAt: createdAt,
       );
 

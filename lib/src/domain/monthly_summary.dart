@@ -26,16 +26,19 @@ class MonthSummary {
       byCategory.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 }
 
+/// Purchases and sales count positive, refunds negative, so the totals are the
+/// month's net spending and net VAT.
 MonthSummary summarize(List<Receipt> all, int year, int month) {
   var count = 0, sub = 0, vat = 0, total = 0;
   final by = <ExpenseCategory, int>{};
   for (final r in all) {
     if (r.date.year != year || r.date.month != month) continue;
+    final sign = r.type == ReceiptType.refund ? -1 : 1;
     count++;
-    sub += r.subtotal;
-    vat += r.vat;
-    total += r.total;
-    by[r.category] = (by[r.category] ?? 0) + r.total;
+    sub += sign * r.subtotal;
+    vat += sign * r.vat;
+    total += sign * r.total;
+    by[r.category] = (by[r.category] ?? 0) + sign * r.total;
   }
   return MonthSummary(
       year: year,

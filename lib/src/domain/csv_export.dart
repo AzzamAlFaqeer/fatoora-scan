@@ -25,6 +25,7 @@ String _cell(String s) {
 String receiptsToCsv(
   List<Receipt> receipts, {
   required String Function(ExpenseCategory) categoryLabel,
+  required String Function(ReceiptType) typeLabel,
   List<String>? headers,
 }) {
   final head = headers ??
@@ -32,6 +33,7 @@ String receiptsToCsv(
         'Date',
         'Merchant',
         'Category',
+        'Type',
         'Subtotal',
         'VAT',
         'Total',
@@ -52,6 +54,7 @@ String receiptsToCsv(
       dayKey(r.date),
       _safe(r.merchant),
       _safe(categoryLabel(r.category)),
+      _safe(typeLabel(r.type)),
       formatPlain(r.subtotal),
       formatPlain(r.vat),
       formatPlain(r.total),
