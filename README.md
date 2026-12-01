@@ -1,6 +1,6 @@
 # فاتورة سكان · Fatoora Scan
 
-Flutter app that reads receipts and invoices (Arabic and English) from a photo, extracts the merchant, date, items, subtotal, **15% VAT** and total, suggests an expense category, keeps a history, shows a monthly summary and exports CSV.
+Flutter app that reads receipts and invoices (Arabic and English) from a photo, extracts the merchant, date, items, subtotal, **15% VAT** and total, suggests an expense category, and **keeps the receipt photo with the saved receipt** so you can check the original at any time. Each receipt is classified as a **purchase, sale or return (refund)**: the history filters by type, returns subtract in the monthly summary and VAT totals, and the type is exported in the CSV. Saved receipts stay editable. Keeps a history, shows a monthly summary and exports CSV.
 
 Everything runs on the phone. No server, no account, no paid service, no analytics. The Android release build does not even request the INTERNET permission.
 
@@ -18,6 +18,10 @@ From the **web demo build** (`flutter build web`) with the built-in synthetic re
 | 7. Monthly summary (Arabic) | 8. Same screen in English | 9. CSV export (the share sheet appears on the phone) |
 | ![Menu](docs/screenshots/10-menu.png) | ![Delete all confirm](docs/screenshots/11-delete-confirm.png) | ![Deleted](docs/screenshots/12-deleted.png) |
 | 10. Menu | 11. Delete-all confirmation | 12. After delete-all |
+| ![Invoice type](docs/screenshots/13-review-type.png) | ![Kept photo](docs/screenshots/14-detail-photo.png) | ![Filter by type](docs/screenshots/15-history-type-filter.png) |
+| 13. Review: invoice type (purchase / sale / return) | 14. Receipt detail with the kept photo, edit and delete | 15. History filtered to returns only |
+| ![Return in summary](docs/screenshots/16-summary-refund.png) | | |
+| 16. March summary: the 69.00 return subtracts from the 92.00 purchase (net 23.00, VAT 3.00) | | |
 
 ## How the "AI" works, and what it costs
 
@@ -40,7 +44,7 @@ Why no cloud LLM: sending receipts (shops, items, spending habits) to a third pa
 
 ### What is verified
 
-- 74 automated tests (parser, categorizer, CSV, monthly summary, SQLite store, widgets). `flutter analyze` clean.
+- 83 automated tests (parser, categorizer, CSV, monthly summary, invoice types, photo paths, SQLite store including the v1 to v2 migration, widgets). `flutter analyze` clean.
 - The parser is tested on **real Tesseract output**: `tool/ocr_eval.sh` renders synthetic receipt images (clean and "photo": blur, noise, rotation), runs desktop Tesseract 4 with the same `ara`+`eng` data, and stores the text in `test/fixtures/ocr/`. Eight images: merchant, date, VAT number and the three amounts came out right in all eight after parsing; the two images with real OCR damage (a lost decimal point, a swapped line) were flagged, not silently accepted. This says nothing about real receipts: the images are synthetic and cleanly rendered.
 - The web demo was driven in a browser (scan sample, review, save, history, summary, language switch, no console errors).
 
@@ -64,13 +68,13 @@ flutter build web      # demo build: sample receipts only, no camera, no databas
 ## Layout
 
 - `lib/src/domain`: money (integer halalas), models, text normalizer, parser, categorizer, CSV, monthly summary. Pure Dart.
-- `lib/src/data`: `ReceiptStore` (SQLite on device, memory for tests and web), synthetic samples.
+- `lib/src/data`: `ReceiptStore` (SQLite on device, memory for tests and web), synthetic samples. `lib/src/photo_store.dart` copies kept photos into the app's private storage (no-op on the web).
 - `lib/src/ocr`: `OcrEngine` interface; Tesseract and sample engines.
 - `lib/src/ui`: screens, Arabic first, English toggle.
 
 ## Privacy and data
 
-Receipts, OCR text and learned categories stay in a local SQLite database. "Delete all data" in the menu wipes it. CSV export uses the system share sheet; the file goes where you choose. CSV is UTF-8 with BOM (Excel shows Arabic) and neutralises cells that start with `= + - @`.
+Receipts, their kept photos, OCR text and learned categories stay on the device: rows in a local SQLite database, photos in the app's private storage. "Delete all data" in the menu wipes both the rows and the photos. Deleting one receipt removes its photo too. CSV export uses the system share sheet; the file goes where you choose. CSV is UTF-8 with BOM (Excel shows Arabic) and neutralises cells that start with `= + - @`.
 
 All sample receipts, merchants and VAT numbers in this repo are invented.
 
