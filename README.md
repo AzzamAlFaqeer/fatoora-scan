@@ -4,11 +4,20 @@ Flutter app that reads receipts and invoices (Arabic and English) from a photo, 
 
 Everything runs on the phone. No server, no account, no paid service, no analytics. The Android release build does not even request the INTERNET permission.
 
-| Review | History | Summary |
-|---|---|---|
-| ![review](docs/screenshots/review.png) | ![history](docs/screenshots/history.png) | ![summary](docs/screenshots/summary.png) |
+## Screenshots
 
-(Screenshots come from the web demo build with synthetic receipts.)
+From the **web demo build** (`flutter build web`) with the built-in synthetic receipts - not from a phone. On the web demo the camera does not run (that path is Android-only), so "scan" here uses the sample-receipt button. Everything else is the real app UI.
+
+| | | |
+|---|---|---|
+| ![Empty history](docs/screenshots/01-empty-history.png) | ![Scan options](docs/screenshots/02-scan-sheet.png) | ![Review after scan](docs/screenshots/03-review-cafe.png) |
+| 1. Empty history | 2. Scan options (web demo note) | 3. Review after scanning a sample |
+| ![Doubt flag](docs/screenshots/04-review-flag.png) | ![History](docs/screenshots/05-history.png) | ![Receipt detail](docs/screenshots/06-detail.png) |
+| 4. Doubt flag: VAT estimated, not read | 5. History after saving (flag icon on the pharmacy receipt) | 6. Receipt detail |
+| ![Monthly summary](docs/screenshots/07-summary-ar.png) | ![English](docs/screenshots/08-summary-english.png) | ![CSV export](docs/screenshots/09-csv-export.png) |
+| 7. Monthly summary (Arabic) | 8. Same screen in English | 9. CSV export (the share sheet appears on the phone) |
+| ![Menu](docs/screenshots/10-menu.png) | ![Delete all confirm](docs/screenshots/11-delete-confirm.png) | ![Deleted](docs/screenshots/12-deleted.png) |
+| 10. Menu | 11. Delete-all confirmation | 12. After delete-all |
 
 ## How the "AI" works, and what it costs
 
