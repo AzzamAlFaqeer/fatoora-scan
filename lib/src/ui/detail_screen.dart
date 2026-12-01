@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../domain/models.dart';
 import '../domain/money.dart';
+import 'photo_image.dart';
 import 'review_screen.dart';
 import 'widgets.dart';
 
@@ -73,12 +74,28 @@ class DetailScreen extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(r.merchant, style: Theme.of(context).textTheme.titleLarge),
-                Text('${dayKey(r.date)} · ${s.categoryLabel(r.category)}'),
+                Text(
+                    '${dayKey(r.date)} · ${s.categoryLabel(r.category)} · ${s.typeLabel(r.type)}'),
               ]),
             ),
           ]),
           const SizedBox(height: 12),
           FlagsBanner(flags: r.flags, title: s.needsReview),
+          if (r.photoPath != null) ...[
+            GestureDetector(
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (ctx) => Dialog(
+                  child: InteractiveViewer(child: receiptImage(r.photoPath!)),
+                ),
+              ),
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: receiptImage(r.photoPath!, height: 280),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

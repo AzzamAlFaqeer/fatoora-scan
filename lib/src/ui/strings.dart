@@ -46,15 +46,19 @@ class Strings {
   String get required => _('مطلوب', 'Required');
   String get deleteConfirm => _('حذف هذه الفاتورة؟', 'Delete this receipt?');
   String get deleteAllTitle => _('حذف كل البيانات', 'Delete all data');
-  String get deleteAllConfirm => _('سيتم حذف كل الفواتير المحفوظة على هذا الجهاز نهائيًا.',
-      'Every receipt saved on this device will be deleted permanently.');
+  String get deleteAllConfirm => _(
+      'سيتم حذف كل الفواتير وصورها المحفوظة على هذا الجهاز نهائيًا.',
+      'Every receipt and photo saved on this device will be deleted permanently.');
   String get saved => _('تم الحفظ', 'Saved');
   String get language => _('English', 'العربية');
   String get privacy => _('الخصوصية', 'Privacy');
   String get privacyText => _(
-      'القراءة تتم على جهازك. لا حسابات ولا خوادم ولا إعلانات. الفواتير تُحفظ محليًا فقط.',
-      'Reading happens on your phone. No accounts, no servers, no ads. Receipts are stored locally only.');
+      'القراءة تتم على جهازك. لا حسابات ولا خوادم ولا إعلانات. الفواتير وصورها تُحفظ محليًا فقط.',
+      'Reading happens on your phone. No accounts, no servers, no ads. Receipts and their photos are stored locally only.');
   String get receiptsCount => _('عدد الفواتير', 'Receipts');
+  String get type => _('النوع', 'Type');
+  String get all => _('الكل', 'All');
+  String get photo => _('صورة الفاتورة', 'Receipt photo');
   String get byCategory => _('حسب الفئة', 'By category');
   String get noDataMonth => _('لا فواتير في هذا الشهر', 'No receipts this month');
   String get exportMonth => _('تصدير هذا الشهر CSV', 'Export this month (CSV)');
@@ -66,8 +70,14 @@ class Strings {
       'The web version is a demo: camera reading is available in the Android app only.');
 
   List<String> get csvHeaders => ar
-      ? const ['التاريخ', 'المتجر', 'الفئة', 'قبل الضريبة', 'الضريبة', 'الإجمالي', 'العملة', 'الرقم الضريبي', 'الأصناف', 'تحتاج مراجعة']
-      : const ['Date', 'Merchant', 'Category', 'Subtotal', 'VAT', 'Total', 'Currency', 'VAT number', 'Items', 'Needs review'];
+      ? const ['التاريخ', 'المتجر', 'الفئة', 'النوع', 'قبل الضريبة', 'الضريبة', 'الإجمالي', 'العملة', 'الرقم الضريبي', 'الأصناف', 'تحتاج مراجعة']
+      : const ['Date', 'Merchant', 'Category', 'Type', 'Subtotal', 'VAT', 'Total', 'Currency', 'VAT number', 'Items', 'Needs review'];
+
+  String typeLabel(ReceiptType t) => switch (t) {
+        ReceiptType.purchase => _('شراء', 'Purchase'),
+        ReceiptType.sale => _('بيع', 'Sale'),
+        ReceiptType.refund => _('مرتجع', 'Refund'),
+      };
 
   String categoryLabel(ExpenseCategory c) => switch (c) {
         ExpenseCategory.food => _('مطاعم ومقاهي', 'Food & drinks'),

@@ -40,6 +40,9 @@ class _SummaryTabState extends State<SummaryTab> {
         .where((r) => r.date.year == current.$1 && r.date.month == current.$2)
         .toList();
     final ranked = sum.ranked;
+    // A refund can make a category (or the month) negative; the pie chart
+    // only shows positive slices, the list below keeps the signed values.
+    final pie = ranked.where((e) => e.value > 0).toList();
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -76,11 +79,12 @@ class _SummaryTabState extends State<SummaryTab> {
             sectionsSpace: 2,
             centerSpaceRadius: 40,
             sections: [
-              for (final e in ranked)
+              for (final e in pie)
                 PieChartSectionData(
                   value: e.value.toDouble(),
                   color: categoryColors[e.key],
-                  title: '${(e.value * 100 / sum.total).round()}%',
+                  title:
+                      '${(e.value * 100 / pie.fold<int>(0, (a, b) => a + b.value)).round()}%',
                   titleStyle: const TextStyle(
                       color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
                   radius: 60,

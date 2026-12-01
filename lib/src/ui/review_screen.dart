@@ -37,6 +37,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   late final TextEditingController _vatNumber;
   late DateTime _date;
   late ExpenseCategory _category;
+  late ReceiptType _type;
   late List<LineItem> _items;
   late final String _amountsAtStart;
 
@@ -52,6 +53,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     _vatNumber = TextEditingController(text: _r.vatNumber ?? '');
     _date = _r.date;
     _category = _r.category;
+    _type = _r.type;
     _items = [..._r.items];
     _amountsAtStart = _amountsKey();
   }
@@ -111,6 +113,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       merchant: _merchant.text.trim(),
       date: _date,
       category: _category,
+      type: _type,
       items: _items,
       subtotal: _amount(_subtotal.text)!,
       vat: _amount(_vat.text)!,
@@ -163,6 +166,21 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     avatar: Icon(categoryIcons[c], size: 18),
                     selected: _category == c,
                     onSelected: (_) => setState(() => _category = c),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(s.type, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final t in ReceiptType.values)
+                  ChoiceChip(
+                    label: Text(s.typeLabel(t)),
+                    selected: _type == t,
+                    onSelected: (_) => setState(() => _type = t),
                   ),
               ],
             ),

@@ -196,8 +196,15 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _HistoryTab extends StatelessWidget {
+class _HistoryTab extends StatefulWidget {
   const _HistoryTab();
+
+  @override
+  State<_HistoryTab> createState() => _HistoryTabState();
+}
+
+class _HistoryTabState extends State<_HistoryTab> {
+  ReceiptType? _filter;
 
   @override
   Widget build(BuildContext context) {
@@ -217,11 +224,34 @@ class _HistoryTab extends StatelessWidget {
         ),
       );
     }
-    return ListView.builder(
-      padding: const EdgeInsets.only(bottom: 96, top: 8),
-      itemCount: app.receipts.length,
-      itemBuilder: (context, i) => _ReceiptTile(app.receipts[i]),
-    );
+    final list = _filter == null
+        ? app.receipts
+        : app.receipts.where((r) => r.type == _filter).toList();
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+        child: Wrap(spacing: 8, children: [
+          ChoiceChip(
+            label: Text(s.all),
+            selected: _filter == null,
+            onSelected: (_) => setState(() => _filter = null),
+          ),
+          for (final t in ReceiptType.values)
+            ChoiceChip(
+              label: Text(s.typeLabel(t)),
+              selected: _filter == t,
+              onSelected: (_) => setState(() => _filter = t),
+            ),
+        ]),
+      ),
+      Expanded(
+        child: ListView.builder(
+          padding: const EdgeInsets.only(bottom: 96, top: 8),
+          itemCount: list.length,
+          itemBuilder: (context, i) => _ReceiptTile(list[i]),
+        ),
+      ),
+    ]);
   }
 }
 
