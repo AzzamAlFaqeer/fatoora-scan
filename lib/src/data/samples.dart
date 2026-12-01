@@ -2,9 +2,13 @@
 /// for OCR output in the demo scan, in tests and in the README screenshots.
 /// No real person, shop or tax number is used.
 class SampleReceipt {
-  const SampleReceipt(this.id, this.text);
+  const SampleReceipt(this.id, this.text, this.photoAsset);
   final String id;
   final String text;
+
+  /// Bundled render of this synthetic receipt (assets/samples/), so the demo
+  /// has a "photo" to show like a real scan.
+  final String photoAsset;
 }
 
 const sampleCafeAr = SampleReceipt('cafe-ar', '''
@@ -19,7 +23,7 @@ const sampleCafeAr = SampleReceipt('cafe-ar', '''
 ضريبة القيمة المضافة ١٥٪  ٩٫٠٠
 الإجمالي شامل الضريبة  ٦٩٫٠٠
 شكراً لزيارتكم
-''');
+''', 'assets/samples/cafe-ar.png');
 
 const sampleMarketEn = SampleReceipt('market-en', '''
 FRESH BASKET MARKET
@@ -36,7 +40,7 @@ VAT 15%                  25.50
 Total (SAR)             195.50
 Paid by: Mada
 Thank you
-''');
+''', 'assets/samples/market-en.png');
 
 const sampleFuelAr = SampleReceipt('fuel-ar', '''
 محطة الطريق السريع للوقود
@@ -46,7 +50,7 @@ const sampleFuelAr = SampleReceipt('fuel-ar', '''
 بنزين ٩١   ٨٠٫٠٠
 الضريبة ١٢٫٠٠
 الإجمالي ٩٢٫٠٠
-''');
+''', 'assets/samples/fuel-ar.png');
 
 const samplePharmacyEn = SampleReceipt('pharmacy-en', '''
 Green Leaf Pharmacy
@@ -55,6 +59,6 @@ Receipt
 Vitamin C tablets   30.00
 Hand cream          20.00
 Total   57.50
-''');
+''', 'assets/samples/pharmacy-en.png');
 
 const allSamples = [sampleCafeAr, sampleMarketEn, sampleFuelAr, samplePharmacyEn];

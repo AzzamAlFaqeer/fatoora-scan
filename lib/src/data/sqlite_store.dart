@@ -15,7 +15,7 @@ class SqliteReceiptStore implements ReceiptStore {
     final db = await factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
-        version: 1,
+        version: 2,
         onCreate: (db, _) async {
           await db.execute('''
 CREATE TABLE receipts (
@@ -30,6 +30,8 @@ CREATE TABLE receipts (
   items TEXT NOT NULL,
   flags TEXT NOT NULL,
   raw_text TEXT NOT NULL,
+  type TEXT NOT NULL DEFAULT 'purchase',
+  photo_path TEXT,
   created_at TEXT NOT NULL
 )''');
           await db.execute('CREATE INDEX receipts_date ON receipts(date)');
@@ -37,6 +39,15 @@ CREATE TABLE receipts (
               'CREATE TABLE merchant_categories (key TEXT PRIMARY KEY, category TEXT NOT NULL)');
           await db.execute(
               'CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+        },
+        onUpgrade: (db, oldVersion, _) async {
+          // v1 -> v2: receipts gain a type (existing rows are purchases) and
+          // an optional photo path.
+          if (oldVersion < 2) {
+            await db.execute(
+                "ALTER TABLE receipts ADD COLUMN type TEXT NOT NULL DEFAULT 'purchase'");
+            await db.execute('ALTER TABLE receipts ADD COLUMN photo_path TEXT');
+          }
         },
       ),
     );
@@ -56,6 +67,8 @@ CREATE TABLE receipts (
         'items': r.itemsJson(),
         'flags': r.flags.map((f) => f.name).join(','),
         'raw_text': r.rawText,
+        'type': r.type.name,
+        'photo_path': r.photoPath,
         'created_at': r.createdAt.toIso8601String(),
       };
 
@@ -79,6 +92,8 @@ CREATE TABLE receipts (
       items: Receipt.itemsFromJson(m['items'] as String),
       flags: flags,
       rawText: m['raw_text'] as String,
+      type: ReceiptType.fromName(m['type'] as String?),
+      photoPath: m['photo_path'] as String?,
       createdAt: DateTime.parse(m['created_at'] as String),
     );
   }
