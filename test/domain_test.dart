@@ -7,11 +7,14 @@ import 'package:fatoora_scan/src/domain/text_normalizer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Receipt rec(String merchant, DateTime d, ExpenseCategory c, int total,
-        {List<LineItem> items = const [], Set<ReviewFlag> flags = const {}}) =>
+        {List<LineItem> items = const [],
+        Set<ReviewFlag> flags = const {},
+        ReceiptType type = ReceiptType.purchase}) =>
     Receipt(
       merchant: merchant,
       date: d,
       category: c,
+      type: type,
       items: items,
       subtotal: total - vatOfInclusive(total),
       vat: vatOfInclusive(total),
@@ -84,37 +87,45 @@ void main() {
 
   group('csv', () {
     String lab(ExpenseCategory c) => c.name;
+    String tlab(ReceiptType t) => t.name;
     test('BOM, CRLF, header, one row per receipt sorted by date', () {
       final csv = receiptsToCsv([
         rec('B', DateTime(2026, 3, 2), ExpenseCategory.food, 11500),
         rec('A', DateTime(2026, 3, 1), ExpenseCategory.fuel, 5750),
-      ], categoryLabel: lab);
+      ], categoryLabel: lab, typeLabel: tlab);
       expect(csv.startsWith(csvBom), isTrue);
       final lines = csv.substring(1).split('\r\n');
       expect(lines.length, 4); // header + 2 + trailing empty
-      expect(lines[1], startsWith('2026-03-01,A,fuel,50.00,7.50,57.50,SAR'));
-      expect(lines[2], startsWith('2026-03-02,B,food,100.00,15.00,115.00,SAR'));
+      expect(lines[1], startsWith('2026-03-01,A,fuel,purchase,50.00,7.50,57.50,SAR'));
+      expect(lines[2], startsWith('2026-03-02,B,food,purchase,100.00,15.00,115.00,SAR'));
     });
     test('quotes commas and quotes, keeps Arabic', () {
       final csv = receiptsToCsv([
         rec('مقهى "النخيل", فرع 2', DateTime(2026, 3, 1), ExpenseCategory.food, 100),
-      ], categoryLabel: lab);
+      ], categoryLabel: lab, typeLabel: tlab);
       expect(csv, contains('"مقهى ""النخيل"", فرع 2"'));
     });
     test('formula injection is neutralised', () {
       final csv = receiptsToCsv([
         rec('=HYPERLINK("http://x")', DateTime(2026, 3, 1), ExpenseCategory.other, 100),
         rec('+1', DateTime(2026, 3, 2), ExpenseCategory.other, 100),
-      ], categoryLabel: lab);
+      ], categoryLabel: lab, typeLabel: tlab);
       expect(csv, contains("\"'=HYPERLINK"));
       expect(csv, contains(",'+1,"));
+    });
+    test('invoice type is exported', () {
+      final csv = receiptsToCsv([
+        rec('A', DateTime(2026, 3, 1), ExpenseCategory.food, 6900,
+            type: ReceiptType.refund),
+      ], categoryLabel: lab, typeLabel: tlab);
+      expect(csv, contains(',refund,'));
     });
     test('items and review flags are exported', () {
       final csv = receiptsToCsv([
         rec('A', DateTime(2026, 3, 1), ExpenseCategory.food, 6900,
             items: [const LineItem(name: 'Latte', quantity: 2, total: 3000)],
             flags: {ReviewFlag.vatEstimated}),
-      ], categoryLabel: lab);
+      ], categoryLabel: lab, typeLabel: tlab);
       expect(csv, contains('Latte x2 30.00'));
       expect(csv, contains('vatEstimated'));
     });
@@ -136,6 +147,18 @@ void main() {
       expect(s.subtotal + s.vat, s.total);
       expect(s.byCategory[ExpenseCategory.food], 17250);
       expect(s.ranked.first.key, ExpenseCategory.food);
+    });
+    test('refunds subtract from the totals', () {
+      final withRefund = [
+        ...all,
+        rec('r', DateTime(2026, 3, 10), ExpenseCategory.food, 2300,
+            type: ReceiptType.refund),
+      ];
+      final s = summarize(withRefund, 2026, 3);
+      expect(s.count, 4);
+      expect(s.total, 26450 - 2300);
+      expect(s.vat, 1500 + 750 + 1200 - 300);
+      expect(s.byCategory[ExpenseCategory.food], 17250 - 2300);
     });
     test('empty month', () {
       final s = summarize(all, 2026, 5);

@@ -6,6 +6,21 @@ import 'package:flutter_test/flutter_test.dart';
 ReceiptParser parser() => ReceiptParser(now: () => DateTime(2026, 6, 1));
 
 void main() {
+  group('invoice type', () {
+    test('refund keywords mark the receipt as a refund', () {
+      expect(parser().parse('مرتجع مبيعات\nالإجمالي 50.00').type,
+          ReceiptType.refund);
+      expect(parser().parse('SALES RETURN\nTotal 50.00').type,
+          ReceiptType.refund);
+      expect(parser().parse('إشعار دائن\nTotal 50.00').type,
+          ReceiptType.refund);
+    });
+    test('a normal receipt is a purchase', () {
+      expect(parser().parse(sampleMarketEn.text).type, ReceiptType.purchase);
+      expect(parser().parse(sampleCafeAr.text).type, ReceiptType.purchase);
+    });
+  });
+
   group('Arabic cafe receipt (Arabic-Indic digits)', () {
     final p = parser().parse(sampleCafeAr.text);
     test('merchant, date, VAT number', () {

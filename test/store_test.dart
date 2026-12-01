@@ -41,6 +41,19 @@ void storeContract(String name, Future<ReceiptStore> Function() make) {
       expect(r.category, ExpenseCategory.food);
     });
 
+    test('type and photo path round trip', () async {
+      await s.save(sample('A', DateTime(2026, 2, 1)).copyWith(
+          type: ReceiptType.refund, photoPath: 'receipt_photos/1.jpg'));
+      final all = await s.all();
+      expect(all.single.type, ReceiptType.refund);
+      expect(all.single.photoPath, 'receipt_photos/1.jpg');
+      // default stays purchase
+      await s.save(sample('B', DateTime(2026, 2, 2)));
+      final both = await s.all();
+      expect(both.first.type, ReceiptType.purchase); // newest first
+      expect(both.last.type, ReceiptType.refund);
+    });
+
     test('update keeps the id', () async {
       final a = await s.save(sample('A', DateTime(2026, 2, 1)));
       await s.save(a.copyWith(merchant: 'A2', category: ExpenseCategory.fuel));
@@ -76,6 +89,61 @@ void storeContract(String name, Future<ReceiptStore> Function() make) {
 void main() {
   sqfliteFfiInit();
   storeContract('memory store', () async => MemoryReceiptStore());
+
+  test('sqlite v1 database migrates, old rows become purchases', () async {
+    final dir = Directory.systemTemp.createTempSync('fatoora_mig');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final path = '${dir.path}/old.db';
+    final db = await databaseFactoryFfi.openDatabase(path,
+        options: OpenDatabaseOptions(version: 1, onCreate: (db, _) async {
+      await db.execute('''
+CREATE TABLE receipts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  merchant TEXT NOT NULL,
+  date TEXT NOT NULL,
+  category TEXT NOT NULL,
+  subtotal INTEGER NOT NULL,
+  vat INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  vat_number TEXT,
+  items TEXT NOT NULL,
+  flags TEXT NOT NULL,
+  raw_text TEXT NOT NULL,
+  created_at TEXT NOT NULL
+)''');
+      await db.execute('CREATE INDEX receipts_date ON receipts(date)');
+      await db.execute(
+          'CREATE TABLE merchant_categories (key TEXT PRIMARY KEY, category TEXT NOT NULL)');
+      await db.execute(
+          'CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    }));
+    await db.insert('receipts', {
+      'merchant': 'old shop',
+      'date': '2026-01-05',
+      'category': 'food',
+      'subtotal': 100,
+      'vat': 15,
+      'total': 115,
+      'vat_number': null,
+      'items': '[]',
+      'flags': '',
+      'raw_text': '',
+      'created_at': '2026-01-05T10:00:00.000',
+    });
+    await db.close();
+
+    final store = await SqliteReceiptStore.open(databaseFactoryFfi, path);
+    final rows = await store.all();
+    expect(rows.single.merchant, 'old shop');
+    expect(rows.single.type, ReceiptType.purchase);
+    expect(rows.single.photoPath, isNull);
+    // and the store still works after the upgrade
+    await store.save(sample('new', DateTime(2026, 2, 1))
+        .copyWith(type: ReceiptType.refund, photoPath: 'p.jpg'));
+    expect((await store.all()).first.photoPath, 'p.jpg');
+    await store.close();
+  });
+
   var n = 0;
   storeContract('sqlite store', () async {
     // A fresh file per test: the ffi in-memory database is shared.

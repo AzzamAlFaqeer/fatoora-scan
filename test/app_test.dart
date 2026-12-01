@@ -64,6 +64,49 @@ void main() {
     expect(saved.single.date, DateTime(2026, 3, 15));
   });
 
+  testWidgets('history filters by invoice type', (t) async {
+    final h = Harness();
+    await h.store.save(Receipt(
+        merchant: 'متجر أ',
+        date: DateTime(2026, 3, 1),
+        category: ExpenseCategory.food,
+        subtotal: 100,
+        vat: 15,
+        total: 115,
+        createdAt: DateTime(2026, 3, 1)));
+    await h.store.save(Receipt(
+        merchant: 'متجر ب',
+        date: DateTime(2026, 3, 2),
+        category: ExpenseCategory.food,
+        subtotal: 100,
+        vat: 15,
+        total: 115,
+        type: ReceiptType.refund,
+        createdAt: DateTime(2026, 3, 2)));
+    await boot(t, h);
+    expect(find.text('متجر أ'), findsOneWidget);
+    expect(find.text('متجر ب'), findsOneWidget);
+    await t.tap(find.widgetWithText(ChoiceChip, 'مرتجع'));
+    await t.pumpAndSettle();
+    expect(find.text('متجر أ'), findsNothing);
+    expect(find.text('متجر ب'), findsOneWidget);
+    await t.tap(find.widgetWithText(ChoiceChip, 'الكل'));
+    await t.pumpAndSettle();
+    expect(find.text('متجر أ'), findsOneWidget);
+  });
+
+  testWidgets('review offers the invoice type and saves a refund', (t) async {
+    final h = Harness();
+    await boot(t, h);
+    await scanSample(t);
+    await t.tap(find.widgetWithText(ChoiceChip, 'مرتجع'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('حفظ'));
+    await t.pumpAndSettle();
+    final saved = await h.store.all();
+    expect(saved.single.type, ReceiptType.refund);
+  });
+
   testWidgets('photo path: OCR text is parsed and warnings are shown', (t) async {
     final h = Harness(); // pharmacy sample: total only, so VAT is estimated
     await boot(t, h);
