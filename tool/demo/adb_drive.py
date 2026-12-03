@@ -88,6 +88,18 @@ for s in json.load(open(sys.argv[1])):
             adb("shell", "input", "keyevent", "KEYCODE_BACK"); print("typed into", label, flush=True)
         else: print("MISSING field", label, flush=True)
         time.sleep(1.0)
+    elif "clear" in s:
+        label = s["clear"][0]; idx = s["clear"][1] if len(s["clear"]) > 1 else 0
+        n = find(label, tries=3)
+        if not n:
+            ed = [x for x in nodes() if "EditText" in x["cls"]]
+            n = ed[idx] if len(ed) > idx else None
+        if n:
+            tap(n); time.sleep(0.6)
+            adb("shell", "input", "keyevent", "KEYCODE_MOVE_END", *(["KEYCODE_DEL"] * 70))
+            adb("shell", "input", "keyevent", "KEYCODE_BACK"); print("cleared", label, flush=True)
+        else: print("MISSING clear", label, flush=True)
+        time.sleep(1.0)
     elif "typefirst" in s:
         e = [n for n in nodes() if "EditText" in n["cls"]]
         if e:
