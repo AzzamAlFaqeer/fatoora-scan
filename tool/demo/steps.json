@@ -1,13 +1,92 @@
 [
- {"wait": 3}, {"mark": "empty-history"},
- {"tap": "مسح فاتورة", "settle": 2.5}, {"mark": "scan-sheet"},
- {"tap": "جرّب فاتورة تجريبية", "settle": 6}, {"mark": "review"},
- {"swipe": "up"}, {"wait": 2}, {"swipe": "down"},
- {"tap": "حفظ", "settle": 3}, {"mark": "history"}, {"wait": 2},
- {"tap": "مسح فاتورة", "settle": 2}, {"tap": "جرّب فاتورة تجريبية", "settle": 6},
- {"tap": "حفظ", "settle": 3},
- {"tap": "الملخص", "settle": 3}, {"mark": "summary"}, {"wait": 2.5},
- {"tap": "السجل", "settle": 2.5},
- {"tap": "·", "settle": 3}, {"mark": "detail"}, {"wait": 2}, {"back": true},
- {"tap": "English", "settle": 3}, {"mark": "english"}, {"wait": 2}
+ {
+  "wait": 3
+ },
+ {
+  "mark": "empty-history"
+ },
+ {
+  "tap": "مسح فاتورة",
+  "settle": 2.5
+ },
+ {
+  "mark": "scan-sheet"
+ },
+ {
+  "tap": "جرّب فاتورة تجريبية",
+  "settle": 6
+ },
+ {
+  "mark": "review"
+ },
+ {
+  "swipe": "up"
+ },
+ {
+  "wait": 2
+ },
+ {
+  "swipe": "down"
+ },
+ {
+  "tap": "حفظ",
+  "settle": 3,
+  "scroll": true
+ },
+ {
+  "mark": "history"
+ },
+ {
+  "wait": 2
+ },
+ {
+  "tap": "مسح فاتورة",
+  "settle": 2
+ },
+ {
+  "tap": "جرّب فاتورة تجريبية",
+  "settle": 6
+ },
+ {
+  "tap": "حفظ",
+  "settle": 3,
+  "scroll": true
+ },
+ {
+  "tap": "الملخص",
+  "settle": 3
+ },
+ {
+  "mark": "summary"
+ },
+ {
+  "wait": 2.5
+ },
+ {
+  "tap": "السجل",
+  "settle": 2.5
+ },
+ {
+  "tap": "·",
+  "settle": 3
+ },
+ {
+  "mark": "detail"
+ },
+ {
+  "wait": 2
+ },
+ {
+  "back": true
+ },
+ {
+  "tap": "English",
+  "settle": 3
+ },
+ {
+  "mark": "english"
+ },
+ {
+  "wait": 2
+ }
 ]
