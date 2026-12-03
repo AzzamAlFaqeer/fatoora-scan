@@ -23,6 +23,7 @@ class FatooraApp extends StatelessWidget {
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: ThemeData(
             useMaterial3: true,
+            fontFamily: 'Tajawal',
             colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00695C)),
             cardTheme: CardThemeData(
               elevation: 0,
