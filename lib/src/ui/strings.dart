@@ -66,8 +66,8 @@ class Strings {
   String get nothingToExport => _('لا توجد فواتير للتصدير', 'Nothing to export');
   String get currency => _('ر.س', 'SAR');
   String get webDemoNote => _(
-      'نسخة الويب تجريبية: القراءة بالكاميرا متاحة في تطبيق أندرويد فقط.',
-      'The web version is a demo: camera reading is available in the Android app only.');
+      'نسخة الويب: تُقرأ الصورة داخل المتصفح ولا تُرفع إلى أي خادم. أول قراءة تنزّل محرك القراءة وقد تستغرق وقتًا أطول، والفواتير لا تُحفظ بعد إغلاق الصفحة.',
+      'Web version: the photo is read inside your browser and is never uploaded. The first scan downloads the reading engine and takes longer. Receipts are not kept after you close the page.');
 
   List<String> get csvHeaders => ar
       ? const ['التاريخ', 'المتجر', 'الفئة', 'النوع', 'قبل الضريبة', 'الضريبة', 'الإجمالي', 'العملة', 'الرقم الضريبي', 'الأصناف', 'تحتاج مراجعة']

@@ -79,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
       showDragHandle: true,
       builder: (ctx) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          if (!kIsWeb) ...[
+          ...[
             ListTile(
               leading: const Icon(Icons.photo_camera),
               title: Text(s.camera),
