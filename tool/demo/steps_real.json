@@ -1,18 +1,132 @@
 [
- {"wait": 3}, {"mark": "empty-history"},
- {"tap": "مسح فاتورة", "settle": 2.5}, {"mark": "scan-sheet"},
- {"tap": "اختيار من المعرض", "settle": 4}, {"mark": "picker"},
- {"tap": "cafe-ar.png", "settle": 3},
- {"mark": "reading"}, {"wait": 18}, {"mark": "review"},
- {"swipe": "up"}, {"wait": 2.5}, {"swipe": "down"}, {"wait": 1.5},
- {"tap": "حفظ", "settle": 3, "scroll": true}, {"mark": "history"}, {"wait": 2},
- {"tap": "مسح فاتورة", "settle": 2}, {"tap": "اختيار من المعرض", "settle": 4},
- {"tap": "grocery-ar.png", "settle": 3}, {"wait": 18}, {"mark": "review2"},
- {"swipe": "up"}, {"wait": 2.5},
- {"tap": "حفظ", "settle": 3, "scroll": true},
- {"tap": "الملخص", "settle": 3, "bottom": true}, {"mark": "summary"}, {"wait": 3},
- {"tap": "السجل", "settle": 2.5, "bottom": true},
- {"tap": "Grocery", "settle": 0.1},
- {"tap": "الواحة", "settle": 3}, {"mark": "detail"}, {"wait": 3}, {"back": true},
- {"tap": "English", "settle": 3}, {"mark": "english"}, {"wait": 2}
+ {
+  "wait": 3
+ },
+ {
+  "mark": "empty-history"
+ },
+ {
+  "tap": "مسح فاتورة",
+  "settle": 2.5
+ },
+ {
+  "mark": "scan-sheet"
+ },
+ {
+  "tap": "اختيار من المعرض",
+  "settle": 4
+ },
+ {
+  "mark": "picker"
+ },
+ {
+  "pick": "cafe-ar.png",
+  "any": ".png",
+  "index": 0
+ },
+ {
+  "mark": "reading"
+ },
+ {
+  "wait": 18
+ },
+ {
+  "mark": "review"
+ },
+ {
+  "swipe": "up"
+ },
+ {
+  "wait": 2.5
+ },
+ {
+  "swipe": "down"
+ },
+ {
+  "wait": 1.5
+ },
+ {
+  "tap": "حفظ",
+  "settle": 3,
+  "scroll": true
+ },
+ {
+  "mark": "history"
+ },
+ {
+  "wait": 2
+ },
+ {
+  "tap": "مسح فاتورة",
+  "settle": 2
+ },
+ {
+  "tap": "اختيار من المعرض",
+  "settle": 4
+ },
+ {
+  "pick": "grocery-ar.png",
+  "any": ".png",
+  "index": 1
+ },
+ {
+  "wait": 18
+ },
+ {
+  "mark": "review2"
+ },
+ {
+  "swipe": "up"
+ },
+ {
+  "wait": 2.5
+ },
+ {
+  "tap": "حفظ",
+  "settle": 3,
+  "scroll": true
+ },
+ {
+  "tap": "الملخص",
+  "settle": 3,
+  "bottom": true
+ },
+ {
+  "mark": "summary"
+ },
+ {
+  "wait": 3
+ },
+ {
+  "tap": "السجل",
+  "settle": 2.5,
+  "bottom": true
+ },
+ {
+  "tap": "Grocery",
+  "settle": 0.1
+ },
+ {
+  "tap": "الواحة",
+  "settle": 3
+ },
+ {
+  "mark": "detail"
+ },
+ {
+  "wait": 3
+ },
+ {
+  "back": true
+ },
+ {
+  "tap": "English",
+  "settle": 3
+ },
+ {
+  "mark": "english"
+ },
+ {
+  "wait": 2
+ }
 ]
