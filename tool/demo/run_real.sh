@@ -12,4 +12,7 @@ for f in cafe-ar.png grocery-ar.png; do
     sleep 2
   done
 done
+adb shell content call --uri content://media --method scan_volume --arg external_primary || true
+sleep 8
+adb shell content query --uri content://media/external/file --projection _display_name --where "_data like '/storage/emulated/0/%'" 2>&1 | grep -iE "etls|cafe|grocery" || echo "WARNING: files not in MediaStore"
 bash tool/demo/record_and_drive.sh build/app/outputs/flutter-apk/app-debug.apk sa.fatoora.fatoora_scan tool/demo/steps_real.json demo-out
