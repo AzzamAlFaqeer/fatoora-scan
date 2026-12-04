@@ -25,6 +25,7 @@ class AppState extends ChangeNotifier {
     required this.ocr,
     this.pickImage = pickReceiptImage,
     this.exportCsv = shareCsv,
+    this.showSample = false,
     ReceiptParser? parser,
     DateTime Function()? now,
   })  : _parser = parser ?? ReceiptParser(now: now),
@@ -36,6 +37,9 @@ class AppState extends ChangeNotifier {
   /// Camera/gallery and CSV sharing are injected so tests need no plugins.
   final Future<String?> Function({required bool camera}) pickImage;
   final Future<void> Function(String filename, String csv) exportCsv;
+  /// The built-in sample receipt is a test and screenshot aid. Real builds
+  /// leave it off, so scanning always means a photo or the gallery.
+  final bool showSample;
   final ReceiptParser _parser;
   final DateTime Function() _now;
 
