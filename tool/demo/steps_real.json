@@ -48,7 +48,8 @@
  {
   "tap": "حفظ",
   "settle": 3,
-  "scroll": true
+  "scroll": true,
+  "exact": true
  },
  {
   "mark": "history"
@@ -84,7 +85,8 @@
  {
   "tap": "حفظ",
   "settle": 3,
-  "scroll": true
+  "scroll": true,
+  "exact": true
  },
  {
   "tap": "الملخص",
