@@ -97,6 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
           ],
+          if (AppScope.of(context).showSample)
           ListTile(
             leading: const Icon(Icons.auto_awesome),
             title: Text(s.sample),
