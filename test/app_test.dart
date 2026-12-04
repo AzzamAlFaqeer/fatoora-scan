@@ -14,6 +14,7 @@ class Harness {
       ocr: SampleOcrEngine(sample),
       pickImage: ({required bool camera}) async => '/fake/photo.jpg',
       exportCsv: (name, csv) async => exports.add((name, csv)),
+      showSample: true,
       now: () => DateTime(2026, 6, 1),
     );
   }
@@ -126,6 +127,7 @@ void main() {
       ocr: SampleOcrEngine(),
       pickImage: ({required bool camera}) async => null,
       exportCsv: (_, _) async {},
+      showSample: true,
     );
     await state.load();
     t.view.physicalSize = const Size(900, 1800);
@@ -146,6 +148,7 @@ void main() {
       ocr: _FailingOcr(),
       pickImage: ({required bool camera}) async => '/x.jpg',
       exportCsv: (_, _) async {},
+      showSample: true,
     );
     await state.load();
     t.view.physicalSize = const Size(900, 1800);
