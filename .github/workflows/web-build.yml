@@ -1,0 +1,23 @@
+name: Web build
+
+# Manual only. Builds the release web app and uploads it as a tgz.
+on:
+  workflow_dispatch:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release --base-href /
+      - run: tar czf fatoora-web.tgz -C build/web .
+      - run: ls -l fatoora-web.tgz && sha256sum fatoora-web.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fatoora-web-tgz
+          path: fatoora-web.tgz
