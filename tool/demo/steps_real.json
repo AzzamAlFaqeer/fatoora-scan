@@ -105,10 +105,6 @@
   "bottom": true
  },
  {
-  "tap": "Grocery",
-  "settle": 0.1
- },
- {
   "tap": "الواحة",
   "settle": 3
  },
