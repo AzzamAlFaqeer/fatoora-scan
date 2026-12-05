@@ -4,6 +4,12 @@ Flutter app that reads receipts and invoices (Arabic and English) from a photo, 
 
 Everything runs on the phone. No server, no account, no paid service, no analytics. The Android release build does not even request the INTERNET permission.
 
+## Demo
+
+[Silent demo video (mp4)](docs/fatoora-demo.mp4), 0.7 MB. Screen recording of the app with synthetic demo data, not recorded on a physical phone.
+
+Not covered by the video: the camera, which is Android-only and does not run in the web demo (the sample-receipt button is used), and OCR on real printed or thermal receipts, which is not verified. OCR can misread, so every scan opens a review screen.
+
 ## Screenshots
 
 From the **web demo build** (`flutter build web`) with the built-in synthetic receipts - not from a phone. On the web demo the camera does not run (that path is Android-only), so "scan" here uses the sample-receipt button. Everything else is the real app UI.
